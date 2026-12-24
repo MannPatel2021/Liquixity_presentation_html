@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML: there is no build step, so no command or Node version is set.
+[build]
+  publish = "."
+
+# The repository has no index.html, so serve the presentation at the site root.
+[[redirects]]
+  from = "/"
+  to = "/LIQUIXITY_V1_enclosure_drawing.html"
+  status = 200
