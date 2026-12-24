@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>LIQUIXITY — Smart Water Tank &amp; Pump System | Client Deck</title>
 <meta name="description" content="Concise client presentation for the LIQUIXITY Tank Controller + Motor Controller wireless smart water tank and pump automation system with real KiCad PCBs, live 3D demo, interactive feature animations, and live Web App screenshots.">
@@ -31,9 +31,9 @@
   }
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1200px;margin:0 auto;padding:20px 16px 44px}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:1200px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 44px max(16px,env(safe-area-inset-left))}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
 h3{font-size:16px;margin:14px 0 6px;font-weight:700}
@@ -53,14 +53,15 @@ svg .m{fill:var(--mut)}
 
 /* Sticky top bar */
 .topnav{position:sticky;top:0;z-index:500;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid rgba(128,128,128,.2)}
-.topnav-in{max-width:1200px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
+.topnav-in{max-width:1200px;margin:0 auto;padding:9px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;flex-shrink:0}
 .brand svg{width:24px;height:24px}
 .nav-links{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.nav-links a{text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px}
+.nav-links a{text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap}
 .nav-links a:hover{color:var(--ink);background:var(--pan)}
-.nav-btn{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer}
-.nav-cta{padding:6px 13px;border-radius:6px;background:var(--blue);color:#fff!important;font-weight:700!important}
+.nav-btn{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.nav-cta{padding:6px 13px;border-radius:6px;background:var(--blue);color:#fff!important;font-weight:700!important;white-space:nowrap;flex-shrink:0}
+.nav-mobile-cta{display:none}
 
 /* Hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:end;padding:24px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 9%,var(--pan)),var(--pan) 62%,color-mix(in srgb,#10b981 10%,var(--pan)));border:1px solid rgba(128,128,128,.18)}
@@ -78,13 +79,13 @@ svg .m{fill:var(--mut)}
 
 /* 3D Viewer */
 .v3{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:14px;padding:16px;margin:20px 0 0}
-.stage{position:relative;height:clamp(340px,50vw,500px);touch-action:pan-y;cursor:grab}
+.stage{position:relative;height:clamp(260px,46vw,520px);touch-action:pan-y;cursor:grab;border-radius:10px;overflow:hidden}
 .stage canvas{display:block;width:100%!important;height:100%!important}
 #ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
-.ctl button{font:600 12.5px Manrope,system-ui,sans-serif;min-height:38px;padding:0 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button{font:600 12.5px Manrope,system-ui,sans-serif;min-height:38px;padding:0 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;flex-shrink:0}
 .ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ctl label{display:inline-flex;align-items:center;gap:5px;min-height:38px;font-size:13px;padding:0 4px}
+.ctl label{display:inline-flex;align-items:center;gap:5px;min-height:38px;font-size:13px;padding:0 4px;white-space:nowrap}
 .ctl input{width:16px;height:16px}
 .sout{background:var(--bg);padding:11px 14px;margin-top:9px;border-left:4px solid var(--hat);border-radius:6px}
 .sout p{margin:4px 0;font-size:13.5px}.sout #sK{margin-left:8px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
@@ -165,10 +166,11 @@ button.feat[aria-pressed=true] .dot-ok,button.feat[aria-pressed=true] .dot-cf{ba
 .shot-cap{padding:10px 14px;background:#14171c;color:#cbd5e1;font-size:13px;border-top:1px solid #232830}
 .shot-cap strong{color:var(--mint)}
 
-/* Hardware Layout & Real PCBs */
+/* Hardware Layout & Cards */
 .plan{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:14px;padding:16px 16px 8px;margin-top:14px}
 .hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-@media(max-width:960px){.hw-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.hw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-grid>figure:last-child{grid-column:1/-1}}
+@media(max-width:640px){.hw-grid{grid-template-columns:minmax(0,1fr)}.hw-grid>figure:last-child{grid-column:auto}}
 .card{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:15px}
 .specs-chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 6px}
 .specs-chips span{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid rgba(128,128,128,.22)}
@@ -176,7 +178,8 @@ button.feat[aria-pressed=true] .dot-ok,button.feat[aria-pressed=true] .dot-cf{ba
 
 /* Package & Summary Grid */
 .sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
-@media(max-width:860px){.sum-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:920px){.sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sum-grid>.sum-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.sum-grid{grid-template-columns:minmax(0,1fr)}.sum-grid>.sum-card:last-child{grid-column:auto}}
 .sum-card{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:18px}
 .sum-card h3{margin:0 0 10px;font-size:16.5px}
 .sum-card ul{margin:0;padding-left:18px;font-size:13.8px}.sum-card li{margin-bottom:6px}
@@ -191,13 +194,73 @@ footer{margin-top:20px;padding-top:14px;border-top:1px solid rgba(128,128,128,.2
 footer a{color:var(--blue);text-decoration:none;font-weight:600}
 
 /* Lightbox */
-.lb{position:fixed;inset:0;background:rgba(8,10,14,.92);display:grid;place-items:center;z-index:9999;padding:20px}
+.lb{position:fixed;inset:0;background:rgba(8,10,14,.92);display:grid;place-items:center;z-index:9999;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .lb[hidden]{display:none}
 .lb-inner{max-width:1080px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
-.lb-top{width:100%;display:flex;justify-content:space-between;align-items:center;color:#e2e2e6}
-.lb-top button{font:700 13px Manrope,system-ui,sans-serif;background:#1e2023;color:#fff;border:1px solid #3c434e;border-radius:7px;padding:6px 13px;cursor:pointer}
-.lb img{max-width:100%;max-height:80vh;border-radius:10px;border:1px solid #2c3138;background:#0c0e11}
+.lb-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e2e2e6}
+.lb-top strong{font-size:clamp(13.5px,3.4vw,16px);line-height:1.25}
+.lb-top button{font:700 13px Manrope,system-ui,sans-serif;background:#1e2023;color:#fff;border:1px solid #3c434e;border-radius:7px;min-height:40px;padding:6px 14px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.lb img{max-width:100%;max-height:76vh;max-height:76dvh;border-radius:10px;border:1px solid #2c3138;background:#0c0e11;object-fit:contain}
 .lb p{color:#cbd5e1;font-size:13.5px;text-align:center;margin:0;max-width:72ch}
+
+/* Tablet & Phone Responsive Polish */
+.shot-bar{gap:8px;flex-wrap:wrap}
+.shot-bar span{font-weight:600}
+.cta-btns{display:flex;flex-wrap:wrap;gap:9px}
+@media(max-width:760px){
+  html{scroll-padding-top:96px}
+  main{padding:14px max(12px,env(safe-area-inset-right)) 36px max(12px,env(safe-area-inset-left))}
+  .topnav-in{padding:8px max(12px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));gap:6px 10px}
+  .brand{font-size:15.5px}
+  .nav-mobile-cta{display:inline-flex;align-items:center}
+  .nav-links{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;padding-bottom:2px;scroll-snap-type:x proximity}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a,.nav-btn{flex:0 0 auto;scroll-snap-align:start;font-size:12.5px;padding:6px 10px;min-height:34px;display:inline-flex;align-items:center}
+  .nav-links .nav-cta{display:none}
+  .hero{padding:18px 15px;gap:16px;border-radius:14px}
+  .cta-row{gap:8px}
+  .cta-row a{flex:1 1 auto;justify-content:center;text-align:center;min-height:42px}
+  .kpis{gap:8px}
+  .kpis div{padding:10px 11px}
+  .kpis b{font-size:16px}
+  .kpis span{font-size:11.8px}
+  .sec{margin-top:26px}
+  .v3{padding:12px;margin-top:14px;border-radius:12px}
+  .stage{height:clamp(250px,68vw,360px)}
+  .ctl.ctl-scroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:3px;scroll-snap-type:x proximity}
+  .ctl.ctl-scroll::-webkit-scrollbar{display:none}
+  .ctl.ctl-scroll button{scroll-snap-align:start;min-height:38px;padding:0 12px}
+  .ctl.ctl-toggles{gap:6px 10px}
+  .ctl.ctl-toggles label{font-size:12.5px;min-height:34px}
+  .sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .legend{gap:8px 12px;font-size:12px}
+  .feat-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;gap:7px;scroll-snap-type:x proximity}
+  .feat-pills::-webkit-scrollbar{display:none}
+  button.feat{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;font-size:12.5px;padding:8px 12px;min-height:38px}
+  .feat-theater{padding:12px;gap:12px;border-radius:12px}
+  .ft-stage{padding:6px;aspect-ratio:16/10}
+  .ft-head h3{font-size:17px}
+  .ft-info p{font-size:13.5px}
+  .ft-tip{font-size:12.5px}
+  .ft-actions button{min-height:38px;flex:1 1 auto;justify-content:center}
+  .ft-shot img{width:82px;height:52px}
+  .app-band{padding:14px;margin-top:26px;border-radius:12px}
+  .shot-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:3px;gap:6px;scroll-snap-type:x proximity}
+  .shot-tabs::-webkit-scrollbar{display:none}
+  .shot-tabs button{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:36px;padding:6px 12px}
+  .shot-bar{padding:8px 11px;font-size:12px}
+  .shot-cap{padding:9px 11px;font-size:12.5px}
+  .plan{padding:11px 10px 6px}
+  .card,.sum-card{padding:13px}
+  .cta-banner{padding:18px 15px;margin-top:26px}
+  .cta-btns{width:100%}
+  .cta-btns a,.cta-btns button{flex:1 1 150px;justify-content:center;text-align:center;min-height:42px}
+  footer{flex-direction:column;gap:6px;text-align:left;padding-bottom:8px}
+}
+@media(max-width:360px){
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .sg{grid-template-columns:minmax(0,1fr)}
+}
 
 @media print{
   .topnav,.ctl,.ft-actions,.shot-tabs,.cta-banner button,.lb{display:none!important}
@@ -217,11 +280,12 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f172a"/><path d="M14 5.5C14 5.5 7.5 13 7.5 17.5a6.5 6.5 0 0 0 13 0C20.5 13 14 5.5 14 5.5z" fill="#44ddc1"/></svg>
       LIQUIXITY
     </a>
+    <a class="nav-cta nav-mobile-cta" href="https://www.liquixity.com/dashboard/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
     <div class="nav-links">
       <a href="#demo-3d">3D Demo</a>
       <a href="#features">Features</a>
       <a href="#web-app">Web App</a>
-      <a href="#hardware">PCBs</a>
+      <a href="#hardware">Hardware</a>
       <a href="#package">Order</a>
       <button type="button" class="nav-btn" onclick="window.print()">Save PDF</button>
       <a class="nav-cta" href="https://www.liquixity.com/dashboard/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
@@ -252,7 +316,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <figure class="v3" id="demo-3d">
 <h2>Live 3D Demo — Tank Controller, Motor Controller &amp; Web App</h2>
 <div class="stage" id="stage"><div id="ld">Loading 3D view…</div></div>
-<div class="ctl">
+<div class="ctl ctl-scroll">
   <button id="vR" type="button">Whole house</button>
   <button id="vP" type="button">Tank &amp; sensor</button>
   <button id="vA" type="button">Tank Controller</button>
@@ -262,14 +326,14 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   <button id="zI" type="button" aria-label="Zoom in">+</button>
   <button id="zO" type="button" aria-label="Zoom out">−</button>
 </div>
-<div class="ctl">
+<div class="ctl ctl-toggles">
   <label><input type="checkbox" id="cBeam" checked> Sensor beam</label>
   <label><input type="checkbox" id="cCut" checked> Clear tank</label>
   <label><input type="checkbox" id="cRf" checked> Wireless waves</label>
   <label><input type="checkbox" id="cBox"> Protective covers</label>
   <span id="stt" class="sub"></span>
 </div>
-<div class="ctl" id="scn"></div>
+<div class="ctl ctl-scroll" id="scn"></div>
 <div class="sout" id="sout" hidden>
   <div><b id="sN"></b><span id="sK"></span></div>
   <p id="sD"></p>
@@ -577,7 +641,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
     <h2>Ready to automate your water tank?</h2>
     <p>Preview the live Web App or save this presentation as a clean PDF for approval.</p>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:9px">
+  <div class="cta-btns">
     <a class="btn-mint" href="https://www.liquixity.com/dashboard/" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
     <button type="button" class="btn-ow" onclick="window.print()">Save / Print PDF</button>
   </div>
@@ -1176,7 +1240,9 @@ const views={
   t:[260,720,40,0.08,1.42,5800]
 };
 const v={x:260,y:880,z:40,yaw:0.2,pitch:0.22,dist:5750},tg={...v};
-const setV=k=>{const q=views[k];let d=((q[3]-v.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;Object.assign(tg,{x:q[0],y:q[1],z:q[2],yaw:v.yaw+d,pitch:q[4],dist:q[5]});};
+let curView='r',lastAsp=0;
+const viewFit=k=>{const asp=Math.max(0.65,C.aspect||1.9);const raw=asp<1.9?1.9/asp:1;return Math.min(k==='r'||k==='t'?2.05:1.42,raw);};
+const setV=k=>{curView=k;const q=views[k];let d=((q[3]-v.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;Object.assign(tg,{x:q[0],y:q[1],z:q[2],yaw:v.yaw+d,pitch:q[4],dist:q[5]*viewFit(k)});};
 el('vR').addEventListener('click',()=>setV('r'));el('vP').addEventListener('click',()=>setV('p'));
 el('vA').addEventListener('click',()=>setV('a'));el('vB').addEventListener('click',()=>setV('b'));
 el('vW').addEventListener('click',()=>setV('w'));el('vT').addEventListener('click',()=>setV('t'));
@@ -1186,7 +1252,7 @@ el('cRf').addEventListener('change',e=>{rfOn=e.target.checked;});
 el('cBox').addEventListener('change',e=>{boxOpen=e.target.checked;});
 
 let drag=null,pd=0;const pts=new Map();
-const zoom=k=>{tg.dist=Math.max(400,Math.min(12000,tg.dist*k));};
+const zoom=k=>{tg.dist=Math.max(400,Math.min(16000,tg.dist*k));};
 st.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0012));},{passive:false});
 el('zI').addEventListener('click',()=>zoom(.78));el('zO').addEventListener('click',()=>zoom(1/.78));
 const pdist=()=>{const [p,q]=[...pts.values()];return Math.hypot(p.x-q.x,p.y-q.y);};
@@ -1199,7 +1265,7 @@ st.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.
 const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0;if(!pts.size){drag=null;st.style.cursor='grab';}};
 st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
 
-const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();};
+const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);const asp=w/h;C.aspect=asp;C.updateProjectionMatrix();if(Math.abs(asp-lastAsp)>0.18){lastAsp=asp;const f=viewFit(curView);tg.dist=views[curView][5]*f;if(v.dist===5750)v.dist=tg.dist;}};
 new ResizeObserver(size).observe(st);size();
 
 const ledOn=(mode,now)=>{
