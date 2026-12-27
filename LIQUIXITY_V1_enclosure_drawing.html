@@ -3,32 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>LIQUIXITY — Smart Water Tank &amp; Pump System | Client Deck</title>
 <meta name="description" content="Concise client presentation for the LIQUIXITY Tank Controller + Motor Controller wireless smart water tank and pump automation system with real KiCad PCBs, live 3D demo, interactive feature animations, and live Web App screenshots.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg-l:#fff;--bg-d:#0e1116;--ink-l:#0f172a;--ink-d:#e5e7eb;
-  --mut-l:#5b6472;--mut-d:#94a3b8;--acc-l:#dc2626;--acc-d:#f87171;
-  --win-l:#262b31;--win-d:#4a525b;--hat-l:#a3abb5;--hat-d:#5b636d;
-  --pan-l:#f4f6f8;--pan-d:#161b22;
-  --bg:var(--bg-l);--ink:var(--ink-l);--mut:var(--mut-l);--acc:var(--acc-l);
-  --win:var(--win-l);--hat:var(--hat-l);--pan:var(--pan-l);
-  --blue:#2563eb;--ok:#16a34a;--amb:#d97706;--mint:#44ddc1;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:var(--bg-d);--ink:var(--ink-d);--mut:var(--mut-d);--acc:var(--acc-d);--win:var(--win-d);--hat:var(--hat-d);--pan:var(--pan-d);}
-}
-@supports (color:light-dark(white,black)){
-  :root{
-    --bg:light-dark(var(--bg-l),var(--bg-d));--ink:light-dark(var(--ink-l),var(--ink-d));
-    --mut:light-dark(var(--mut-l),var(--mut-d));--acc:light-dark(var(--acc-l),var(--acc-d));
-    --win:light-dark(var(--win-l),var(--win-d));--hat:light-dark(var(--hat-l),var(--hat-d));
-    --pan:light-dark(var(--pan-l),var(--pan-d));
-  }
+  --bg:#f8fafc;--card:#ffffff;--ink:#1e293b;--mut:#64748b;--acc:#be123c;
+  --win:#334155;--hat:#cbd5e1;--pan:#f1f5f9;--line:#e2e8f0;
+  --blue:#0f766e;--mint:#0d9488;--teal-soft:#e6f4f1;--teal-ink:#115e59;--teal-line:#99d5cd;
+  --sky:#0284c7;--ok:#15803d;--ok-soft:#ecfdf3;--amb:#b45309;--amb-soft:#fef3c7;--acc-soft:#fff1f2;
+  --shadow:0 2px 14px rgba(15,23,42,.045);--shadow-lg:0 12px 36px rgba(15,23,42,.10);
+  color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
@@ -48,50 +35,50 @@ svg .m{fill:var(--mut)}
 .bl{stroke:var(--blue);stroke-width:1.8;fill:none;stroke-dasharray:5 3}
 .dim{stroke:var(--mut);stroke-width:.8;fill:none}.ld{stroke:var(--mut);stroke-width:.7;fill:none}
 .sub{color:var(--mut);font-size:13.5px}
-.sec{margin-top:34px}
+.sec{margin-top:40px}
 .kicker{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue);margin:0 0 3px}
 
 /* Sticky top bar */
-.topnav{position:sticky;top:0;z-index:500;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid rgba(128,128,128,.2)}
+.topnav{position:sticky;top:0;z-index:500;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topnav-in{max-width:1200px;margin:0 auto;padding:9px max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;flex-shrink:0}
 .brand svg{width:24px;height:24px}
 .nav-links{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .nav-links a{text-decoration:none;color:var(--mut);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.nav-links a:hover{color:var(--ink);background:var(--pan)}
-.nav-btn{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.nav-links a:hover{color:var(--blue);background:var(--teal-soft)}
+.nav-btn{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
 .nav-cta{padding:6px 13px;border-radius:6px;background:var(--blue);color:#fff!important;font-weight:700!important;white-space:nowrap;flex-shrink:0}
 .nav-mobile-cta{display:none}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:end;padding:24px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 9%,var(--pan)),var(--pan) 62%,color-mix(in srgb,#10b981 10%,var(--pan)));border:1px solid rgba(128,128,128,.18)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:end;padding:24px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#f0f8f7 56%,#eaf4f9 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);background:var(--bg);padding:4px 10px;border-radius:999px;border:1px solid rgba(37,99,235,.22);margin-bottom:10px}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);background:var(--teal-soft);color:var(--teal-ink);padding:4px 11px;border-radius:999px;border:1px solid var(--teal-line);margin-bottom:10px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .cta-row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 4px}
-.btn-p{display:inline-flex;align-items:center;gap:6px;padding:10px 17px;border-radius:7px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
-.btn-s{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:7px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}
+.btn-p{display:inline-flex;align-items:center;gap:6px;padding:10px 17px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(15,118,110,.22)}
+.btn-s{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--hat);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.kpis div{background:var(--bg);border:1px solid rgba(128,128,128,.16);border-radius:10px;padding:12px 14px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;box-shadow:0 1px 6px rgba(15,23,42,.03)}
 .kpis b{display:block;font-size:19px;line-height:1.15;margin-bottom:2px}
 .kpis span{font-size:12.5px;color:var(--mut)}
-.kpis .dark{background:#0f172a;border-color:#0f172a;color:#cbd5e1}.kpis .dark b{color:var(--mint)}.kpis .dark span{color:#94a3b8}
+.kpis .dark{background:var(--teal-soft);border-color:var(--teal-line);color:var(--teal-ink)}.kpis .dark b{color:var(--teal-ink)}.kpis .dark span{color:#2f6f6a}
 
 /* 3D Viewer */
-.v3{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:14px;padding:16px;margin:20px 0 0}
-.stage{position:relative;height:clamp(260px,46vw,520px);touch-action:pan-y;cursor:grab;border-radius:10px;overflow:hidden}
+.v3{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:22px 0 0;box-shadow:var(--shadow)}
+.stage{position:relative;height:clamp(260px,46vw,520px);touch-action:pan-y;cursor:grab;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#e9f3f7 0%,#f3f8fa 58%,#f8fafc 100%);border:1px solid #dbe6ed}
 .stage canvas{display:block;width:100%!important;height:100%!important}
 #ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
 .ctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
-.ctl button{font:600 12.5px Manrope,system-ui,sans-serif;min-height:38px;padding:0 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;flex-shrink:0}
-.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button{font:600 12.5px Manrope,system-ui,sans-serif;min-height:38px;padding:0 11px;border-radius:7px;border:1px solid var(--hat);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ctl button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .ctl label{display:inline-flex;align-items:center;gap:5px;min-height:38px;font-size:13px;padding:0 4px;white-space:nowrap}
 .ctl input{width:16px;height:16px}
-.sout{background:var(--bg);padding:11px 14px;margin-top:9px;border-left:4px solid var(--hat);border-radius:6px}
+.sout{background:var(--pan);padding:12px 14px;margin-top:10px;border-left:4px solid var(--blue);border-radius:8px}
 .sout p{margin:4px 0;font-size:13.5px}.sout #sK{margin-left:8px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
-.sout .bad{background:#fde2dd;color:#8a1c0e}.sout .ok{background:#dcf2e1;color:#14532d}.sout .warn{background:#fef3c7;color:#92400e}
+.sout .bad{background:var(--acc-soft);color:var(--acc)}.sout .ok{background:var(--ok-soft);color:var(--ok)}.sout .warn{background:var(--amb-soft);color:var(--amb)}
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:7px 0}
-.sg div{background:var(--pan);padding:7px 9px;border-radius:6px}.sg span{display:block;font-size:11px;color:var(--mut)}.sg b{font-size:13.5px}
+.sg div{background:var(--card);border:1px solid var(--line);padding:7px 10px;border-radius:7px}.sg span{display:block;font-size:11px;color:var(--mut)}.sg b{font-size:13.5px}
 .sg b.on{color:var(--acc)}.sg b.good{color:var(--ok)}.sg b.amb{color:var(--amb)}.sg b.blu{color:var(--blue)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mut);margin-top:8px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -102,29 +89,29 @@ figcaption{font-size:13px;color:var(--mut);padding:6px 2px 2px}
 
 /* Compact Feature Pills + Theater */
 .feat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button.feat{display:inline-flex;align-items:center;gap:6px;font:600 13px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--pan);border:1.5px solid rgba(128,128,128,.22);border-radius:999px;padding:8px 13px;cursor:pointer;transition:border-color .15s,background .15s}
-button.feat:hover{border-color:var(--blue)}
+button.feat{display:inline-flex;align-items:center;gap:6px;font:600 13px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+button.feat:hover{border-color:var(--teal-line);background:var(--teal-soft);color:var(--teal-ink)}
 button.feat[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 button.feat .dot-ok{width:7px;height:7px;border-radius:50%;background:#10b981;flex-shrink:0}
 button.feat .dot-cf{width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0}
 button.feat[aria-pressed=true] .dot-ok,button.feat[aria-pressed=true] .dot-cf{background:#fff}
 
-.feat-theater{margin-top:14px;background:var(--pan);border:1.5px solid var(--blue);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:center}
+.feat-theater{margin-top:14px;background:var(--card);border:1.5px solid var(--teal-line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:center;box-shadow:var(--shadow)}
 @media(max-width:840px){.feat-theater{grid-template-columns:minmax(0,1fr)}}
-.ft-stage{background:#0f172a;border-radius:10px;padding:10px;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid #263142;overflow:hidden}
+.ft-stage{background:linear-gradient(180deg,#f0f7f9 0%,#f7fafb 100%);border-radius:11px;padding:10px;aspect-ratio:16/10;display:grid;place-items:center;border:1px solid #d5e5ea;overflow:hidden}
 .ft-stage svg{width:100%;height:100%;max-height:280px}
-.ft-stage svg text{fill:#e2e8f0;font-family:Manrope,system-ui,sans-serif}
+.ft-stage svg text{fill:#1e293b;font-family:Manrope,system-ui,sans-serif}
 .ft-info{display:flex;flex-direction:column;gap:8px}
 .ft-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ft-head h3{margin:0;font-size:19px}
 .ft-badge{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
-.ft-badge.ok{background:#dcf2e1;color:#14532d}.ft-badge.warn{background:#fef3c7;color:#92400e}.ft-badge.bad{background:#fde2dd;color:#8a1c0e}
+.ft-badge.ok{background:var(--ok-soft);color:var(--ok)}.ft-badge.warn{background:var(--amb-soft);color:var(--amb)}.ft-badge.bad{background:var(--acc-soft);color:var(--acc)}
 .ft-info p{margin:0;font-size:14.2px}
-.ft-tip{background:var(--bg);border-left:3px solid var(--blue);padding:7px 11px;border-radius:4px;font-size:13px}
+.ft-tip{background:var(--teal-soft);color:var(--teal-ink);border-left:3px solid var(--blue);padding:8px 11px;border-radius:6px;font-size:13px}
 .ft-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .ft-btn-3d{font:700 12.5px Manrope,system-ui,sans-serif;padding:7px 12px;border-radius:6px;border:0;background:var(--blue);color:#fff;cursor:pointer}
-.ft-btn-nav{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer}
-.ft-shot{margin-top:6px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid rgba(128,128,128,.22);border-radius:8px;padding:7px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%}
+.ft-btn-nav{font:600 12.5px Manrope,system-ui,sans-serif;padding:6px 11px;border-radius:6px;border:1px solid var(--hat);background:var(--card);color:var(--ink);cursor:pointer}
+.ft-shot{margin-top:6px;display:flex;align-items:center;gap:10px;background:var(--pan);border:1px solid var(--line);border-radius:9px;padding:7px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%}
 .ft-shot img{width:94px;height:58px;object-fit:cover;object-position:top;border-radius:4px;flex-shrink:0}
 .ft-shot span{font-size:12px;color:var(--mut)}.ft-shot strong{display:block;font-size:12.5px;color:var(--ink)}
 
@@ -153,55 +140,55 @@ button.feat[aria-pressed=true] .dot-ok,button.feat[aria-pressed=true] .dot-cf{ba
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Web App Gallery */
-.app-band{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-top:4px solid var(--mint);border-radius:14px;padding:20px;margin-top:34px}
+.app-band{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:22px;margin-top:38px;box-shadow:var(--shadow)}
 .app-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
 .shot-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 10px}
-.shot-tabs button{font:600 12.5px Manrope,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--hat);background:var(--bg);color:var(--ink);cursor:pointer}
-.shot-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.shot-viewer{background:#0c0e11;border:1px solid #2c3138;border-radius:12px;overflow:hidden}
-.shot-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#16191e;color:#e2e2e6;font-size:12.5px;border-bottom:1px solid #262b33}
-.shot-bar button{font:600 12px Manrope,system-ui,sans-serif;padding:4px 10px;border-radius:6px;border:1px solid #3c434e;background:#0c0e11;color:var(--mint);cursor:pointer}
-.shot-img-wrap{display:grid;place-items:center;background:#0c0e11;cursor:zoom-in}
+.shot-tabs button{font:600 12.5px Manrope,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
+.shot-tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.shot-viewer{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.shot-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:var(--pan);color:var(--ink);font-size:12.5px;border-bottom:1px solid var(--line)}
+.shot-bar button{font:600 12px Manrope,system-ui,sans-serif;padding:5px 11px;border-radius:6px;border:1px solid var(--teal-line);background:var(--card);color:var(--teal-ink);cursor:pointer}
+.shot-img-wrap{display:grid;place-items:center;background:#f8fafc;padding:8px;cursor:zoom-in}
 .shot-img-wrap img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain}
-.shot-cap{padding:10px 14px;background:#14171c;color:#cbd5e1;font-size:13px;border-top:1px solid #232830}
-.shot-cap strong{color:var(--mint)}
+.shot-cap{padding:10px 14px;background:var(--pan);color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.shot-cap strong{color:var(--teal-ink)}
 
 /* Hardware Layout & Cards */
-.plan{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:14px;padding:16px 16px 8px;margin-top:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 10px;margin-top:14px;box-shadow:var(--shadow)}
 .hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 @media(max-width:960px){.hw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-grid>figure:last-child{grid-column:1/-1}}
 @media(max-width:640px){.hw-grid{grid-template-columns:minmax(0,1fr)}.hw-grid>figure:last-child{grid-column:auto}}
-.card{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
 .specs-chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 6px}
-.specs-chips span{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid rgba(128,128,128,.22)}
+.specs-chips span{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-ink);border:1px solid var(--teal-line)}
 .pts{margin:6px 0 0;padding-left:17px;font-size:13.3px}.pts li{margin-bottom:4px}
 
 /* Package & Summary Grid */
 .sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
 @media(max-width:920px){.sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sum-grid>.sum-card:last-child{grid-column:1/-1}}
 @media(max-width:640px){.sum-grid{grid-template-columns:minmax(0,1fr)}.sum-grid>.sum-card:last-child{grid-column:auto}}
-.sum-card{background:var(--pan);border:1px solid rgba(128,128,128,.18);border-radius:12px;padding:18px}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}
 .sum-card h3{margin:0 0 10px;font-size:16.5px}
 .sum-card ul{margin:0;padding-left:18px;font-size:13.8px}.sum-card li{margin-bottom:6px}
-.sum-card .note{margin-top:10px;font-size:12.5px;color:var(--mut);border-top:1px solid rgba(128,128,128,.2);padding-top:8px}
+.sum-card .note{margin-top:10px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
 
 /* Closing CTA & Footer */
-.cta-banner{margin-top:34px;padding:24px;border-radius:14px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-.cta-banner h2{color:#fff;margin:0 0 4px}.cta-banner p{color:#cbd5e1;margin:0;font-size:14px}
-.btn-mint{display:inline-flex;align-items:center;padding:11px 18px;border-radius:8px;background:var(--mint);color:#0c0e11;text-decoration:none;font-weight:700;font-size:14px}
-.btn-ow{display:inline-flex;align-items:center;padding:10px 15px;border-radius:8px;border:1px solid #64748b;background:transparent;color:#fff;font:600 13.5px Manrope,system-ui,sans-serif;cursor:pointer}
-footer{margin-top:20px;padding-top:14px;border-top:1px solid rgba(128,128,128,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mut)}
+.cta-banner{margin-top:38px;padding:26px;border-radius:16px;background:linear-gradient(135deg,#e6f4f1 0%,#edf4f8 100%);border:1px solid #c5dfe2;color:var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.cta-banner h2{color:var(--ink);margin:0 0 4px}.cta-banner p{color:#475569;margin:0;font-size:14px}
+.btn-mint{display:inline-flex;align-items:center;padding:11px 18px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(15,118,110,.22)}
+.btn-ow{display:inline-flex;align-items:center;padding:10px 15px;border-radius:8px;border:1px solid var(--teal-line);background:var(--card);color:var(--teal-ink);font:600 13.5px Manrope,system-ui,sans-serif;cursor:pointer}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mut)}
 footer a{color:var(--blue);text-decoration:none;font-weight:600}
 
 /* Lightbox */
-.lb{position:fixed;inset:0;background:rgba(8,10,14,.92);display:grid;place-items:center;z-index:9999;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.lb{position:fixed;inset:0;background:rgba(241,245,249,.94);backdrop-filter:blur(8px);display:grid;place-items:center;z-index:9999;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .lb[hidden]{display:none}
 .lb-inner{max-width:1080px;width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
-.lb-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#e2e2e6}
+.lb-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink)}
 .lb-top strong{font-size:clamp(13.5px,3.4vw,16px);line-height:1.25}
-.lb-top button{font:700 13px Manrope,system-ui,sans-serif;background:#1e2023;color:#fff;border:1px solid #3c434e;border-radius:7px;min-height:40px;padding:6px 14px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.lb img{max-width:100%;max-height:76vh;max-height:76dvh;border-radius:10px;border:1px solid #2c3138;background:#0c0e11;object-fit:contain}
-.lb p{color:#cbd5e1;font-size:13.5px;text-align:center;margin:0;max-width:72ch}
+.lb-top button{font:700 13px Manrope,system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--hat);border-radius:8px;min-height:40px;padding:6px 14px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+.lb img{max-width:100%;max-height:76vh;max-height:76dvh;border-radius:12px;border:1px solid var(--line);background:var(--card);object-fit:contain;box-shadow:var(--shadow-lg)}
+.lb p{color:var(--mut);font-size:13.5px;text-align:center;margin:0;max-width:72ch}
 
 /* Tablet & Phone Responsive Polish */
 .shot-bar{gap:8px;flex-wrap:wrap}
@@ -262,6 +249,21 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
   .sg{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* Calm Comparison Table & Trust Strip */
+.cmp-wrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{background:var(--pan);font-weight:700;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.cmp th.hi{background:var(--teal-soft);color:var(--teal-ink)}
+.cmp td.hi{background:#f7fbfa;color:var(--teal-ink);font-weight:600}
+.trust-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.trust-strip span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--teal-ink);background:var(--teal-soft);border:1px solid var(--teal-line);padding:7px 13px;border-radius:999px}
+@media(max-width:640px){
+  .cmp th,.cmp td{padding:9px 10px;font-size:12.5px}
+  .trust-strip span{font-size:12.2px;padding:6px 11px}
+}
 @media print{
   .topnav,.ctl,.ft-actions,.shot-tabs,.cta-banner button,.lb{display:none!important}
   body{background:#fff!important;color:#111!important;font-size:11px}
@@ -277,7 +279,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
 <nav class="topnav" aria-label="Presentation navigation">
   <div class="topnav-in">
     <a class="brand" href="#overview">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f172a"/><path d="M14 5.5C14 5.5 7.5 13 7.5 17.5a6.5 6.5 0 0 0 13 0C20.5 13 14 5.5 14 5.5z" fill="#44ddc1"/></svg>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0f766e"/><path d="M14 5.5C14 5.5 7.5 13 7.5 17.5a6.5 6.5 0 0 0 13 0C20.5 13 14 5.5 14 5.5z" fill="#ffffff"/></svg>
       LIQUIXITY
     </a>
     <a class="nav-cta nav-mobile-cta" href="https://www.liquixity.com/dashboard/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
@@ -634,6 +636,22 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <p class="note">Green light: solid = Wi-Fi · slow blink = reconnecting · double-blink = offline backup.</p>
     </div>
   </div>
+  <div class="trust-strip" aria-label="Key assurances">
+    <span>✓ Zero wall chiseling or long cables</span>
+    <span>✓ Works even when Wi-Fi is off</span>
+    <span>✓ Full live test before handover</span>
+  </div>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead><tr><th>Feature</th><th>Old Wired Controller</th><th class="hi">LIQUIXITY Wireless</th></tr></thead>
+      <tbody>
+        <tr><td>Installation</td><td>Long cable across floors/walls</td><td class="hi">Clean wireless link through air</td></tr>
+        <tr><td>Wi-Fi outage</td><td>Stops or has no backup</td><td class="hi">Automatic direct backup link</td></tr>
+        <tr><td>Overflow safety</td><td>Single float or basic stop</td><td class="hi">Double 95% cutoff + link-loss stop</td></tr>
+        <tr><td>Daily tracking</td><td>No history or phone view</td><td class="hi">Live Web App, 5 timers &amp; CSV logs</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="cta-banner">
@@ -694,7 +712,7 @@ const tank=new T.Mesh(new T.CylinderGeometry(540,540,1160,36),tankMat);tank.posi
 const lid=new T.Mesh(new T.CylinderGeometry(550,550,36,36),mat(0x2d333b,.6));lid.position.set(-1020,1298,0);S.add(lid);
 
 // Animated water
-const watMat=mat(0x0ea5e9,.2,.05,0.72);
+const watMat=mat(0x0284c7,.22,.05,0.74);
 const water=new T.Mesh(new T.CylinderGeometry(518,518,1,32),watMat);water.position.set(-1020,120,0);S.add(water);
 
 // Safe gap band at top of tank
@@ -715,7 +733,7 @@ const prFace=new T.Mesh(new T.CylinderGeometry(36,36,20,24),mat(0x1f2937,.3,.6))
 const condDrop=new T.Mesh(new T.SphereGeometry(18,12,12),mat(0x38bdf8,.1,0,0.9));condDrop.position.set(0,-34,0);condDrop.visible=false;PR.add(condDrop);
 
 // Sensor sound beam
-const bmMat=new T.MeshBasicMaterial({color:0x2563eb,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false});
+const bmMat=new T.MeshBasicMaterial({color:0x0f766e,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false});
 const bmGeo=new T.ConeGeometry(240,1,28,1,true);bmGeo.translate(0,-0.5,0);
 const beam=new T.Mesh(bmGeo,bmMat);beam.position.set(-1020,1282,0);S.add(beam);
 
@@ -944,7 +962,7 @@ const RT=new T.Group();RT.position.set(1140,1620,-260);S.add(RT);
 bx(220,54,130,mat(0xf8fafc,.4),0,0,0,RT);
 bx(12,130,12,mat(0x1f2937,.5),-76,78,-35,RT);
 bx(12,130,12,mat(0x1f2937,.5),76,78,-35,RT);
-const rtLedM=new T.MeshStandardMaterial({color:0x2563eb,emissive:0x2563eb,emissiveIntensity:1});
+const rtLedM=new T.MeshStandardMaterial({color:0x0f766e,emissive:0x0f766e,emissiveIntensity:1});
 const rtLed=new T.Mesh(new T.SphereGeometry(12,10,10),rtLedM);rtLed.position.set(0,0,68);RT.add(rtLed);
 
 // WIRELESS THROUGH AIR (NO solid tubes! Concentric expanding RF rings + floating pulse beacons + flying wave bursts)
@@ -1278,7 +1296,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let last=performance.now(),first=true;
 const loop=now=>{
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  let state={pct:52,motA:0,motB:0,echo:55,f:'All good',bmCol:0x2563eb,bmDim:1,link:'Home Wi-Fi',modeA:'solid',modeB:'solid',mqttOp:0.65,nowOp:0.25,pkt:'mqtt',rtOff:0,btnPress:false,appTap:false};
+  let state={pct:52,motA:0,motB:0,echo:55,f:'All good',bmCol:0x0f766e,bmDim:1,link:'Home Wi-Fi',modeA:'solid',modeB:'solid',mqttOp:0.65,nowOp:0.25,pkt:'mqtt',rtOff:0,btnPress:false,appTap:false};
   if(cs>=0){const q=SC[cs];ts+=rm?0:dt;if(ts>q.dur){ts=0;hideProps();}q.u(ts,state);
     el('bLvl').textContent=Math.round(state.pct)+'%';
     el('bMotA').textContent=state.motA?'Pump ON':'Pump OFF';el('bMotA').className=state.motA?'good':'';
@@ -1304,7 +1322,7 @@ const loop=now=>{
   netAM.emissiveIntensity=la?1.1:0.05;netBM.emissiveIntensity=lb?1.1:0.05;
   netAM.color.setHex(state.modeA==='dbl'?0xf59e0b:0x22c55e);netAM.emissive.setHex(state.modeA==='dbl'?0xd97706:0x16a34a);
   netBM.color.setHex(state.modeB==='dbl'?0xf59e0b:0x22c55e);netBM.emissive.setHex(state.modeB==='dbl'?0xd97706:0x16a34a);
-  rtLedM.color.setHex(state.rtOff?0xd6331f:0x2563eb);rtLedM.emissive.setHex(state.rtOff?0xd6331f:0x2563eb);
+  rtLedM.color.setHex(state.rtOff?0xbe123c:0x0f766e);rtLedM.emissive.setHex(state.rtOff?0xbe123c:0x0f766e);
   rtLedM.emissiveIntensity=state.rtOff?0.2:1.0;
 
   // Animate WIRED pulses along the two physical cables
@@ -1521,19 +1539,19 @@ const FEATS = [
     scene3d: 'hybrid',
     shot: 'overview',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Sound waves bouncing from the lid sensor off the water surface to smooth out 10 readings">
-      <rect x="38" y="34" width="144" height="162" rx="14" fill="#111827" stroke="#64748b" stroke-width="2.5"/>
-      <rect x="44" y="106" width="132" height="84" rx="8" fill="#0ea5e9" opacity=".82" class="a-rise"/>
-      <rect x="92" y="22" width="36" height="18" rx="4" fill="#e2e8f0"/>
-      <circle cx="110" cy="40" r="6" fill="#44ddc1" class="a-pulse"/>
-      <path d="M90,54 Q110,66 130,54" fill="none" stroke="#44ddc1" stroke-width="2.5" class="a-wave"/>
-      <path d="M84,54 Q110,70 136,54" fill="none" stroke="#38bdf8" stroke-width="2" class="a-wave" style="animation-delay:.5s"/>
-      <path d="M94,54 Q110,44 126,54" fill="none" stroke="#fbbf24" stroke-width="2" class="a-wave-up"/>
-      <rect x="206" y="42" width="130" height="140" rx="12" fill="#1e2023" stroke="#334155" stroke-width="2"/>
-      <text x="271" y="68" text-anchor="middle" style="font-size:11px;fill:#94a3b8;font-weight:700">10-READING AVERAGE</text>
-      <text x="271" y="114" text-anchor="middle" style="font-size:38px;fill:#44ddc1;font-weight:700">68%</text>
-      <text x="271" y="138" text-anchor="middle" style="font-size:14px;fill:#e2e8f0;font-weight:600">680 / 1,000 L</text>
-      <rect x="226" y="152" width="90" height="18" rx="9" fill="#10342b"/>
-      <text x="271" y="165" text-anchor="middle" style="font-size:10px;fill:#44ddc1;font-weight:700">Every 5 seconds</text>
+      <rect x="38" y="34" width="144" height="162" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="44" y="106" width="132" height="84" rx="8" fill="#0284c7" opacity=".82" class="a-rise"/>
+      <rect x="92" y="22" width="36" height="18" rx="4" fill="#1e293b"/>
+      <circle cx="110" cy="40" r="6" fill="#0f766e" class="a-pulse"/>
+      <path d="M90,54 Q110,66 130,54" fill="none" stroke="#0f766e" stroke-width="2.5" class="a-wave"/>
+      <path d="M84,54 Q110,70 136,54" fill="none" stroke="#0284c7" stroke-width="2" class="a-wave" style="animation-delay:.5s"/>
+      <path d="M94,54 Q110,44 126,54" fill="none" stroke="#b45309" stroke-width="2" class="a-wave-up"/>
+      <rect x="206" y="42" width="130" height="140" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="271" y="68" text-anchor="middle" style="font-size:11px;fill:#64748b;font-weight:700">10-READING AVERAGE</text>
+      <text x="271" y="114" text-anchor="middle" style="font-size:38px;fill:#0f766e;font-weight:700">68%</text>
+      <text x="271" y="138" text-anchor="middle" style="font-size:14px;fill:#1e293b;font-weight:600">680 / 1,000 L</text>
+      <rect x="226" y="152" width="90" height="18" rx="9" fill="#ecfdf3"/>
+      <text x="271" y="165" text-anchor="middle" style="font-size:10px;fill:#0f766e;font-weight:700">Every 5 seconds</text>
     </svg>`
   },
   {
@@ -1546,22 +1564,22 @@ const FEATS = [
     scene3d: null,
     shot: 'trends',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Animated daily statistics bars and rising usage trend graph">
-      <rect x="22" y="24" width="316" height="178" rx="14" fill="#1e2023" stroke="#334155" stroke-width="2"/>
-      <text x="42" y="50" style="font-size:12px;fill:#94a3b8;font-weight:700">DAILY WATER SUMMARY</text>
-      <rect x="44" y="88" width="28" height="84" rx="5" fill="#44ddc1" class="a-grow"/>
-      <rect x="86" y="114" width="28" height="58" rx="5" fill="#38bdf8" class="a-grow" style="animation-delay:.3s"/>
-      <rect x="128" y="72" width="28" height="100" rx="5" fill="#44ddc1" class="a-grow" style="animation-delay:.6s"/>
-      <rect x="170" y="98" width="28" height="74" rx="5" fill="#f59e0b" class="a-grow" style="animation-delay:.9s"/>
-      <text x="58" y="186" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Used</text>
-      <text x="100" y="186" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Refill</text>
-      <text x="142" y="186" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Avg</text>
-      <text x="184" y="186" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Pump</text>
-      <rect x="218" y="64" width="102" height="52" rx="10" fill="#111316" stroke="#2c3138"/>
-      <text x="269" y="85" text-anchor="middle" style="font-size:10px;fill:#94a3b8">EST. TIME LEFT</text>
-      <text x="269" y="106" text-anchor="middle" style="font-size:17px;fill:#44ddc1;font-weight:700">11h 40m</text>
-      <rect x="218" y="128" width="102" height="52" rx="10" fill="#111316" stroke="#2c3138"/>
-      <text x="269" y="149" text-anchor="middle" style="font-size:10px;fill:#94a3b8">PUMP TODAY</text>
-      <text x="269" y="170" text-anchor="middle" style="font-size:17px;fill:#e2e8f0;font-weight:700">18 min (2×)</text>
+      <rect x="22" y="24" width="316" height="178" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="42" y="50" style="font-size:12px;fill:#64748b;font-weight:700">DAILY WATER SUMMARY</text>
+      <rect x="44" y="88" width="28" height="84" rx="5" fill="#0f766e" class="a-grow"/>
+      <rect x="86" y="114" width="28" height="58" rx="5" fill="#0284c7" class="a-grow" style="animation-delay:.3s"/>
+      <rect x="128" y="72" width="28" height="100" rx="5" fill="#0f766e" class="a-grow" style="animation-delay:.6s"/>
+      <rect x="170" y="98" width="28" height="74" rx="5" fill="#d97706" class="a-grow" style="animation-delay:.9s"/>
+      <text x="58" y="186" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Used</text>
+      <text x="100" y="186" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Refill</text>
+      <text x="142" y="186" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Avg</text>
+      <text x="184" y="186" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Pump</text>
+      <rect x="218" y="64" width="102" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="269" y="85" text-anchor="middle" style="font-size:10px;fill:#64748b">EST. TIME LEFT</text>
+      <text x="269" y="106" text-anchor="middle" style="font-size:17px;fill:#0f766e;font-weight:700">11h 40m</text>
+      <rect x="218" y="128" width="102" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="269" y="149" text-anchor="middle" style="font-size:10px;fill:#64748b">PUMP TODAY</text>
+      <text x="269" y="170" text-anchor="middle" style="font-size:17px;fill:#1e293b;font-weight:700">18 min (2×)</text>
     </svg>`
   },
   {
@@ -1574,21 +1592,21 @@ const FEATS = [
     scene3d: 'hybrid',
     shot: 'overview',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Tank filling automatically between 20 percent low limit and 80 percent high limit with a spinning pump">
-      <rect x="44" y="34" width="132" height="162" rx="12" fill="#111827" stroke="#64748b" stroke-width="2.5"/>
-      <rect x="50" y="64" width="120" height="126" rx="7" fill="#38bdf8" opacity=".82" class="a-rise"/>
-      <line x1="40" y1="68" x2="180" y2="68" stroke="#44ddc1" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="184" y="72" style="font-size:10px;fill:#44ddc1;font-weight:700">80% STOP</text>
-      <line x1="40" y1="162" x2="180" y2="162" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="184" y="166" style="font-size:10px;fill:#f59e0b;font-weight:700">20% START</text>
-      <rect x="242" y="42" width="96" height="58" rx="10" fill="#10342b" stroke="#44ddc1" stroke-width="2"/>
-      <text x="290" y="66" text-anchor="middle" style="font-size:11px;fill:#44ddc1;font-weight:700">AUTO MODE</text>
-      <text x="290" y="86" text-anchor="middle" style="font-size:10px;fill:#e2e8f0">Hands-free</text>
-      <circle cx="290" cy="148" r="28" fill="#1e2023" stroke="#44ddc1" stroke-width="3"/>
+      <rect x="44" y="34" width="132" height="162" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="50" y="64" width="120" height="126" rx="7" fill="#0284c7" opacity=".82" class="a-rise"/>
+      <line x1="40" y1="68" x2="180" y2="68" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="184" y="72" style="font-size:10px;fill:#0f766e;font-weight:700">80% STOP</text>
+      <line x1="40" y1="162" x2="180" y2="162" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="184" y="166" style="font-size:10px;fill:#d97706;font-weight:700">20% START</text>
+      <rect x="242" y="42" width="96" height="58" rx="10" fill="#ecfdf3" stroke="#0f766e" stroke-width="2"/>
+      <text x="290" y="66" text-anchor="middle" style="font-size:11px;fill:#0f766e;font-weight:700">AUTO MODE</text>
+      <text x="290" y="86" text-anchor="middle" style="font-size:10px;fill:#1e293b">Hands-free</text>
+      <circle cx="290" cy="148" r="28" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
       <g class="a-spin-fast">
-        <line x1="290" y1="126" x2="290" y2="170" stroke="#44ddc1" stroke-width="4" stroke-linecap="round"/>
-        <line x1="268" y1="148" x2="312" y2="148" stroke="#44ddc1" stroke-width="4" stroke-linecap="round"/>
+        <line x1="290" y1="126" x2="290" y2="170" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="268" y1="148" x2="312" y2="148" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
       </g>
-      <text x="290" y="196" text-anchor="middle" style="font-size:11px;fill:#e2e8f0;font-weight:700">Pump running</text>
+      <text x="290" y="196" text-anchor="middle" style="font-size:11px;fill:#1e293b;font-weight:700">Pump running</text>
     </svg>`
   },
   {
@@ -1601,16 +1619,16 @@ const FEATS = [
     scene3d: 'safety95',
     shot: 'overview',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Water rising to the 95 percent red cutoff line triggering double stop safety">
-      <rect x="44" y="34" width="136" height="162" rx="12" fill="#111827" stroke="#64748b" stroke-width="2.5"/>
-      <rect x="50" y="42" width="124" height="148" rx="7" fill="#38bdf8" opacity=".82" class="a-fill95"/>
-      <line x1="36" y1="46" x2="188" y2="46" stroke="#ef4444" stroke-width="3"/>
-      <text x="194" y="50" style="font-size:11px;fill:#ef4444;font-weight:700">95% HARD CAP</text>
-      <rect x="204" y="76" width="134" height="44" rx="10" fill="#1e2023" stroke="#44ddc1" stroke-width="2"/>
-      <text x="271" y="96" text-anchor="middle" style="font-size:10.5px;fill:#44ddc1;font-weight:700">1. Rooftop Box Stop</text>
-      <text x="271" y="111" text-anchor="middle" style="font-size:9.5px;fill:#cbd5e1">Sends STOP at 95%</text>
-      <rect x="204" y="132" width="134" height="44" rx="10" fill="#3f1515" stroke="#ef4444" stroke-width="2" class="a-pulse"/>
-      <text x="271" y="152" text-anchor="middle" style="font-size:10.5px;fill:#fca5a5;font-weight:700">2. Indoor Box Backup</text>
-      <text x="271" y="167" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Forces motor OFF</text>
+      <rect x="44" y="34" width="136" height="162" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="50" y="42" width="124" height="148" rx="7" fill="#0284c7" opacity=".82" class="a-fill95"/>
+      <line x1="36" y1="46" x2="188" y2="46" stroke="#be123c" stroke-width="3"/>
+      <text x="194" y="50" style="font-size:11px;fill:#be123c;font-weight:700">95% HARD CAP</text>
+      <rect x="204" y="76" width="134" height="44" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+      <text x="271" y="96" text-anchor="middle" style="font-size:10.5px;fill:#0f766e;font-weight:700">1. Rooftop Box Stop</text>
+      <text x="271" y="111" text-anchor="middle" style="font-size:9.5px;fill:#475569">Sends STOP at 95%</text>
+      <rect x="204" y="132" width="134" height="44" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2" class="a-pulse"/>
+      <text x="271" y="152" text-anchor="middle" style="font-size:10.5px;fill:#be123c;font-weight:700">2. Indoor Box Backup</text>
+      <text x="271" y="167" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Forces motor OFF</text>
     </svg>`
   },
   {
@@ -1623,21 +1641,21 @@ const FEATS = [
     scene3d: null,
     shot: 'schedule',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Animated clock face next to 5 daily pump schedule slots">
-      <circle cx="106" cy="112" r="68" fill="#1e2023" stroke="#44ddc1" stroke-width="3"/>
-      <circle cx="106" cy="112" r="5" fill="#44ddc1"/>
-      <line x1="106" y1="112" x2="106" y2="62" stroke="#44ddc1" stroke-width="4" stroke-linecap="round" class="a-spin"/>
-      <line x1="106" y1="112" x2="140" y2="112" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
-      <text x="106" y="198" text-anchor="middle" style="font-size:11px;fill:#94a3b8;font-weight:600">Built-in backup clock</text>
-      <rect x="198" y="30" width="138" height="28" rx="7" fill="#10342b" stroke="#44ddc1"/>
-      <text x="210" y="49" style="font-size:11px;fill:#44ddc1;font-weight:700">#1  06:30 · Everyday</text>
-      <rect x="198" y="66" width="138" height="28" rx="7" fill="#1e2023" stroke="#334155"/>
-      <text x="210" y="85" style="font-size:11px;fill:#e2e8f0;font-weight:600">#2  12:00 · Weekdays</text>
-      <rect x="198" y="102" width="138" height="28" rx="7" fill="#10342b" stroke="#44ddc1" class="a-pulse"/>
-      <text x="210" y="121" style="font-size:11px;fill:#44ddc1;font-weight:700">#3  18:30 · Everyday</text>
-      <rect x="198" y="138" width="138" height="28" rx="7" fill="#1e2023" stroke="#334155"/>
-      <text x="210" y="157" style="font-size:11px;fill:#94a3b8">#4  Optional slot</text>
-      <rect x="198" y="174" width="138" height="28" rx="7" fill="#1e2023" stroke="#334155"/>
-      <text x="210" y="193" style="font-size:11px;fill:#94a3b8">#5  Optional slot</text>
+      <circle cx="106" cy="112" r="68" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+      <circle cx="106" cy="112" r="5" fill="#0f766e"/>
+      <line x1="106" y1="112" x2="106" y2="62" stroke="#0f766e" stroke-width="4" stroke-linecap="round" class="a-spin"/>
+      <line x1="106" y1="112" x2="140" y2="112" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+      <text x="106" y="198" text-anchor="middle" style="font-size:11px;fill:#64748b;font-weight:600">Built-in backup clock</text>
+      <rect x="198" y="30" width="138" height="28" rx="7" fill="#ecfdf3" stroke="#0f766e"/>
+      <text x="210" y="49" style="font-size:11px;fill:#0f766e;font-weight:700">#1  06:30 · Everyday</text>
+      <rect x="198" y="66" width="138" height="28" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="210" y="85" style="font-size:11px;fill:#1e293b;font-weight:600">#2  12:00 · Weekdays</text>
+      <rect x="198" y="102" width="138" height="28" rx="7" fill="#ecfdf3" stroke="#0f766e" class="a-pulse"/>
+      <text x="210" y="121" style="font-size:11px;fill:#0f766e;font-weight:700">#3  18:30 · Everyday</text>
+      <rect x="198" y="138" width="138" height="28" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="210" y="157" style="font-size:11px;fill:#64748b">#4  Optional slot</text>
+      <rect x="198" y="174" width="138" height="28" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="210" y="193" style="font-size:11px;fill:#64748b">#5  Optional slot</text>
     </svg>`
   },
   {
@@ -1650,21 +1668,21 @@ const FEATS = [
     scene3d: 'router',
     shot: null,
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Wi-Fi router switched off while amber wireless waves pass directly through air between Rooftop Box and Indoor Box">
-      <rect x="136" y="20" width="88" height="36" rx="8" fill="#1e2023" stroke="#64748b" stroke-dasharray="4 3"/>
-      <text x="180" y="42" text-anchor="middle" style="font-size:10px;fill:#94a3b8;font-weight:700">Router OFF</text>
-      <line x1="158" y1="22" x2="202" y2="54" stroke="#ef4444" stroke-width="2.5"/>
-      <rect x="26" y="102" width="104" height="82" rx="10" fill="#1e2023" stroke="#f59e0b" stroke-width="2"/>
-      <circle cx="48" cy="162" r="5" fill="#f59e0b" class="a-dbl"/>
-      <text x="78" y="136" text-anchor="middle" style="font-size:12px;fill:#e2e8f0;font-weight:700">Rooftop</text>
-      <text x="78" y="151" text-anchor="middle" style="font-size:10px;fill:#94a3b8">Tank Box</text>
-      <rect x="230" y="102" width="104" height="82" rx="10" fill="#1e2023" stroke="#f59e0b" stroke-width="2"/>
-      <circle cx="252" cy="162" r="5" fill="#f59e0b" class="a-dbl"/>
-      <text x="282" y="136" text-anchor="middle" style="font-size:12px;fill:#e2e8f0;font-weight:700">Indoor</text>
-      <text x="282" y="151" text-anchor="middle" style="font-size:10px;fill:#94a3b8">Pump Box</text>
-      <line x1="138" y1="143" x2="222" y2="143" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" class="a-dash"/>
-      <path d="M142,126 A20,20 0 0,1 142,160" fill="none" stroke="#f59e0b" stroke-width="2.2" class="a-pulse"/>
-      <path d="M218,126 A20,20 0 0,0 218,160" fill="none" stroke="#f59e0b" stroke-width="2.2" class="a-pulse"/>
-      <text x="180" y="205" text-anchor="middle" style="font-size:11px;fill:#f59e0b;font-weight:700">Direct wireless through air — no wire, no Wi-Fi needed</text>
+      <rect x="136" y="20" width="88" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-dasharray="4 3"/>
+      <text x="180" y="42" text-anchor="middle" style="font-size:10px;fill:#64748b;font-weight:700">Router OFF</text>
+      <line x1="158" y1="22" x2="202" y2="54" stroke="#be123c" stroke-width="2.5"/>
+      <rect x="26" y="102" width="104" height="82" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+      <circle cx="48" cy="162" r="5" fill="#d97706" class="a-dbl"/>
+      <text x="78" y="136" text-anchor="middle" style="font-size:12px;fill:#1e293b;font-weight:700">Rooftop</text>
+      <text x="78" y="151" text-anchor="middle" style="font-size:10px;fill:#64748b">Tank Box</text>
+      <rect x="230" y="102" width="104" height="82" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+      <circle cx="252" cy="162" r="5" fill="#d97706" class="a-dbl"/>
+      <text x="282" y="136" text-anchor="middle" style="font-size:12px;fill:#1e293b;font-weight:700">Indoor</text>
+      <text x="282" y="151" text-anchor="middle" style="font-size:10px;fill:#64748b">Pump Box</text>
+      <line x1="138" y1="143" x2="222" y2="143" stroke="#d97706" stroke-width="3" stroke-linecap="round" class="a-dash"/>
+      <path d="M142,126 A20,20 0 0,1 142,160" fill="none" stroke="#d97706" stroke-width="2.2" class="a-pulse"/>
+      <path d="M218,126 A20,20 0 0,0 218,160" fill="none" stroke="#d97706" stroke-width="2.2" class="a-pulse"/>
+      <text x="180" y="205" text-anchor="middle" style="font-size:11px;fill:#d97706;font-weight:700">Direct wireless through air — no wire, no Wi-Fi needed</text>
     </svg>`
   },
   {
@@ -1677,22 +1695,22 @@ const FEATS = [
     scene3d: 'peeroff',
     shot: 'overview',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Tank Controller and Motor Controller checking in every 3 seconds over Wi-Fi and direct backup, then stopping the pump automatically if both paths drop">
-      <rect x="20" y="54" width="96" height="82" rx="10" fill="#1e2023" stroke="#38bdf8" stroke-width="2"/>
-      <text x="68" y="88" text-anchor="middle" style="font-size:10px;fill:#e2e8f0;font-weight:700">Tank Controller</text>
-      <text x="68" y="106" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Checks every 3 s</text>
-      <circle cx="42" cy="121" r="4.5" fill="#38bdf8" class="a-pulse"/>
-      <text x="53" y="124" style="font-size:8.5px;fill:#cbd5e1">Won&apos;t start offline</text>
-      <line x1="122" y1="80" x2="238" y2="80" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
-      <text x="180" y="72" text-anchor="middle" style="font-size:9.5px;fill:#38bdf8;font-weight:700">Wi-Fi check-in (3 s)</text>
-      <line x1="122" y1="112" x2="238" y2="112" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
-      <text x="180" y="128" text-anchor="middle" style="font-size:9.5px;fill:#f59e0b;font-weight:700">Backup check-in (3 s)</text>
-      <rect x="244" y="54" width="96" height="82" rx="10" fill="#3f1515" stroke="#ef4444" stroke-width="2.5"/>
-      <text x="292" y="88" text-anchor="middle" style="font-size:10px;fill:#ffffff;font-weight:700">Motor Controller</text>
-      <text x="292" y="108" text-anchor="middle" style="font-size:10px;fill:#fca5a5" class="a-blink">PUMP OFF</text>
-      <text x="292" y="124" text-anchor="middle" style="font-size:8.5px;fill:#fca5a5">Even Manual Mode</text>
-      <rect x="34" y="156" width="292" height="44" rx="10" fill="#181b1f" stroke="#334155"/>
-      <text x="180" y="175" text-anchor="middle" style="font-size:10.5px;fill:#44ddc1;font-weight:700">Both silent 12 s (or 2 s double-check) → Safe shutdown</text>
-      <text x="180" y="191" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Clean re-sync on return · No surprise auto-restart</text>
+      <rect x="20" y="54" width="96" height="82" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+      <text x="68" y="88" text-anchor="middle" style="font-size:10px;fill:#1e293b;font-weight:700">Tank Controller</text>
+      <text x="68" y="106" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Checks every 3 s</text>
+      <circle cx="42" cy="121" r="4.5" fill="#0284c7" class="a-pulse"/>
+      <text x="53" y="124" style="font-size:8.5px;fill:#475569">Won&apos;t start offline</text>
+      <line x1="122" y1="80" x2="238" y2="80" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
+      <text x="180" y="72" text-anchor="middle" style="font-size:9.5px;fill:#0284c7;font-weight:700">Wi-Fi check-in (3 s)</text>
+      <line x1="122" y1="112" x2="238" y2="112" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
+      <text x="180" y="128" text-anchor="middle" style="font-size:9.5px;fill:#d97706;font-weight:700">Backup check-in (3 s)</text>
+      <rect x="244" y="54" width="96" height="82" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2.5"/>
+      <text x="292" y="88" text-anchor="middle" style="font-size:10px;fill:#881337;font-weight:700">Motor Controller</text>
+      <text x="292" y="108" text-anchor="middle" style="font-size:10px;fill:#be123c" class="a-blink">PUMP OFF</text>
+      <text x="292" y="124" text-anchor="middle" style="font-size:8.5px;fill:#be123c">Even Manual Mode</text>
+      <rect x="34" y="156" width="292" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="180" y="175" text-anchor="middle" style="font-size:10.5px;fill:#0f766e;font-weight:700">Both silent 12 s (or 2 s double-check) → Safe shutdown</text>
+      <text x="180" y="191" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Clean re-sync on return · No surprise auto-restart</text>
     </svg>`
   },
   {
@@ -1706,31 +1724,31 @@ const FEATS = [
     shot: 'devices',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Five supported water tank shapes: vertical cylinder, horizontal cylinder, rectangular, cone-bottom, and custom">
       <g transform="translate(18,54)">
-        <rect x="4" y="8" width="46" height="82" rx="10" fill="#1e2023" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="7" y="40" width="40" height="47" rx="6" fill="#44ddc1" class="a-rise"/>
-        <text x="27" y="108" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Tall Round</text>
+        <rect x="4" y="8" width="46" height="82" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <rect x="7" y="40" width="40" height="47" rx="6" fill="#0f766e" class="a-rise"/>
+        <text x="27" y="108" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Tall Round</text>
       </g>
       <g transform="translate(82,54)">
-        <rect x="2" y="26" width="56" height="44" rx="18" fill="#1e2023" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="7" y="46" width="46" height="20" rx="8" fill="#38bdf8" class="a-rise"/>
-        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Side Round</text>
+        <rect x="2" y="26" width="56" height="44" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <rect x="7" y="46" width="46" height="20" rx="8" fill="#0284c7" class="a-rise"/>
+        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Side Round</text>
       </g>
       <g transform="translate(152,54)">
-        <rect x="4" y="16" width="50" height="74" rx="3" fill="#1e2023" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="7" y="44" width="44" height="43" rx="2" fill="#44ddc1" class="a-rise"/>
-        <text x="29" y="108" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Rectangular</text>
+        <rect x="4" y="16" width="50" height="74" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <rect x="7" y="44" width="44" height="43" rx="2" fill="#0f766e" class="a-rise"/>
+        <text x="29" y="108" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Rectangular</text>
       </g>
       <g transform="translate(218,54)">
-        <path d="M8,10 H52 V64 L30,90 L8,64 Z" fill="#1e2023" stroke="#94a3b8" stroke-width="2"/>
-        <path d="M12,42 H48 V62 L30,84 L12,62 Z" fill="#38bdf8" class="a-pulse"/>
-        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Cone Bottom</text>
+        <path d="M8,10 H52 V64 L30,90 L8,64 Z" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+        <path d="M12,42 H48 V62 L30,84 L12,62 Z" fill="#0284c7" class="a-pulse"/>
+        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Cone Bottom</text>
       </g>
       <g transform="translate(284,54)">
-        <rect x="6" y="18" width="48" height="72" rx="14" fill="#1e2023" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
-        <text x="30" y="60" text-anchor="middle" style="font-size:20px;fill:#f59e0b;font-weight:700">?</text>
-        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#e2e8f0">Custom Size</text>
+        <rect x="6" y="18" width="48" height="72" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="30" y="60" text-anchor="middle" style="font-size:20px;fill:#d97706;font-weight:700">?</text>
+        <text x="30" y="108" text-anchor="middle" style="font-size:9.5px;fill:#1e293b">Custom Size</text>
       </g>
-      <text x="180" y="200" text-anchor="middle" style="font-size:11px;fill:#94a3b8">Enter height &amp; width once — liters calculate automatically</text>
+      <text x="180" y="200" text-anchor="middle" style="font-size:11px;fill:#64748b">Enter height &amp; width once — liters calculate automatically</text>
     </svg>`
   },
   {
@@ -1743,18 +1761,18 @@ const FEATS = [
     scene3d: null,
     shot: 'logs',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Settings saved into two backup memory chips and offline updates syncing to the Web App">
-      <rect x="26" y="60" width="96" height="84" rx="10" fill="#1e2023" stroke="#44ddc1" stroke-width="2"/>
-      <text x="74" y="96" text-anchor="middle" style="font-size:11.5px;fill:#44ddc1;font-weight:700">Main Memory</text>
-      <text x="74" y="114" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Inside chip</text>
-      <rect x="134" y="60" width="96" height="84" rx="10" fill="#1e2023" stroke="#38bdf8" stroke-width="2"/>
-      <text x="182" y="96" text-anchor="middle" style="font-size:11.5px;fill:#38bdf8;font-weight:700">Backup Copy</text>
-      <text x="182" y="114" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Extra memory</text>
-      <rect x="242" y="60" width="94" height="84" rx="10" fill="#10342b" stroke="#44ddc1" stroke-width="2"/>
-      <text x="289" y="94" text-anchor="middle" style="font-size:11px;fill:#44ddc1;font-weight:700">Offline Queue</text>
-      <text x="289" y="116" text-anchor="middle" style="font-size:18px;fill:#e2e8f0;font-weight:700">30 max</text>
-      <line x1="122" y1="102" x2="134" y2="102" stroke="#44ddc1" stroke-width="3" class="a-pulse"/>
-      <line x1="230" y1="102" x2="242" y2="102" stroke="#38bdf8" stroke-width="3" class="a-dash"/>
-      <text x="180" y="182" text-anchor="middle" style="font-size:11px;fill:#e2e8f0;font-weight:600">Auto-restores after updates · Auto-uploads when Wi-Fi returns</text>
+      <rect x="26" y="60" width="96" height="84" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+      <text x="74" y="96" text-anchor="middle" style="font-size:11.5px;fill:#0f766e;font-weight:700">Main Memory</text>
+      <text x="74" y="114" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Inside chip</text>
+      <rect x="134" y="60" width="96" height="84" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+      <text x="182" y="96" text-anchor="middle" style="font-size:11.5px;fill:#0284c7;font-weight:700">Backup Copy</text>
+      <text x="182" y="114" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Extra memory</text>
+      <rect x="242" y="60" width="94" height="84" rx="10" fill="#ecfdf3" stroke="#0f766e" stroke-width="2"/>
+      <text x="289" y="94" text-anchor="middle" style="font-size:11px;fill:#0f766e;font-weight:700">Offline Queue</text>
+      <text x="289" y="116" text-anchor="middle" style="font-size:18px;fill:#1e293b;font-weight:700">30 max</text>
+      <line x1="122" y1="102" x2="134" y2="102" stroke="#0f766e" stroke-width="3" class="a-pulse"/>
+      <line x1="230" y1="102" x2="242" y2="102" stroke="#0284c7" stroke-width="3" class="a-dash"/>
+      <text x="180" y="182" text-anchor="middle" style="font-size:11px;fill:#1e293b;font-weight:600">Auto-restores after updates · Auto-uploads when Wi-Fi returns</text>
     </svg>`
   },
   {
@@ -1767,18 +1785,18 @@ const FEATS = [
     scene3d: 'webapp',
     shot: 'devices',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Phone pairing via Bluetooth after holding the setup button for 5 seconds, plus optional sleep mode moon icon">
-      <rect x="44" y="42" width="76" height="142" rx="14" fill="#1e2023" stroke="#38bdf8" stroke-width="2.5"/>
-      <rect x="52" y="56" width="60" height="106" rx="6" fill="#0f172a"/>
-      <text x="82" y="102" text-anchor="middle" style="font-size:11px;fill:#44ddc1;font-weight:700">Bluetooth</text>
-      <text x="82" y="118" text-anchor="middle" style="font-size:9.5px;fill:#94a3b8">Paired!</text>
-      <path d="M134,88 A30,30 0 0,1 134,138" fill="none" stroke="#38bdf8" stroke-width="2.5" class="a-pulse"/>
-      <path d="M148,76 A48,48 0 0,1 148,150" fill="none" stroke="#44ddc1" stroke-width="2.2" class="a-pulse" style="animation-delay:.3s"/>
-      <rect x="174" y="66" width="90" height="94" rx="10" fill="#1e2023" stroke="#64748b" stroke-width="2"/>
-      <circle cx="219" cy="108" r="18" fill="#dc2626" class="a-blink"/>
-      <text x="219" y="144" text-anchor="middle" style="font-size:10px;fill:#e2e8f0;font-weight:700">Hold 5 sec</text>
-      <circle cx="308" cy="112" r="28" fill="#1e2023" stroke="#f59e0b" stroke-width="2" class="a-float"/>
+      <rect x="44" y="42" width="76" height="142" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+      <rect x="52" y="56" width="60" height="106" rx="6" fill="#f1f5f9"/>
+      <text x="82" y="102" text-anchor="middle" style="font-size:11px;fill:#0f766e;font-weight:700">Bluetooth</text>
+      <text x="82" y="118" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Paired!</text>
+      <path d="M134,88 A30,30 0 0,1 134,138" fill="none" stroke="#0284c7" stroke-width="2.5" class="a-pulse"/>
+      <path d="M148,76 A48,48 0 0,1 148,150" fill="none" stroke="#0f766e" stroke-width="2.2" class="a-pulse" style="animation-delay:.3s"/>
+      <rect x="174" y="66" width="90" height="94" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+      <circle cx="219" cy="108" r="18" fill="#be123c" class="a-blink"/>
+      <text x="219" y="144" text-anchor="middle" style="font-size:10px;fill:#1e293b;font-weight:700">Hold 5 sec</text>
+      <circle cx="308" cy="112" r="28" fill="#ffffff" stroke="#d97706" stroke-width="2" class="a-float"/>
       <text x="308" y="108" text-anchor="middle" style="font-size:16px">🌙</text>
-      <text x="308" y="128" text-anchor="middle" style="font-size:8.5px;fill:#fbbf24;font-weight:700">Sleep 2m</text>
+      <text x="308" y="128" text-anchor="middle" style="font-size:8.5px;fill:#b45309;font-weight:700">Sleep 2m</text>
     </svg>`
   },
   {
@@ -1791,15 +1809,15 @@ const FEATS = [
     scene3d: 'sensfail',
     shot: 'alerts',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Blocked sensor counting 10 missed readings then triggering an alert and stopping the pump">
-      <rect x="34" y="54" width="96" height="86" rx="10" fill="#1e2023" stroke="#ef4444" stroke-width="2.5"/>
-      <text x="82" y="88" text-anchor="middle" style="font-size:11px;fill:#fca5a5;font-weight:700">SENSOR</text>
-      <text x="82" y="114" text-anchor="middle" style="font-size:20px;fill:#ef4444;font-weight:700" class="a-blink">10× MISS</text>
-      <line x1="138" y1="97" x2="216" y2="97" stroke="#ef4444" stroke-width="3" stroke-linecap="round" class="a-dash"/>
-      <text x="177" y="86" text-anchor="middle" style="font-size:10px;fill:#fca5a5;font-weight:700">AUTO STOP</text>
-      <rect x="224" y="54" width="102" height="86" rx="10" fill="#3f1515" stroke="#ef4444" stroke-width="2.5"/>
-      <text x="275" y="90" text-anchor="middle" style="font-size:12px;fill:#ffffff;font-weight:700">PUMP OFF</text>
-      <text x="275" y="112" text-anchor="middle" style="font-size:10px;fill:#fca5a5">Safe shutdown</text>
-      <text x="180" y="182" text-anchor="middle" style="font-size:11px;fill:#e2e8f0">Shows alert in Web App · wipe sensor face or check cable</text>
+      <rect x="34" y="54" width="96" height="86" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="2.5"/>
+      <text x="82" y="88" text-anchor="middle" style="font-size:11px;fill:#be123c;font-weight:700">SENSOR</text>
+      <text x="82" y="114" text-anchor="middle" style="font-size:20px;fill:#be123c;font-weight:700" class="a-blink">10× MISS</text>
+      <line x1="138" y1="97" x2="216" y2="97" stroke="#be123c" stroke-width="3" stroke-linecap="round" class="a-dash"/>
+      <text x="177" y="86" text-anchor="middle" style="font-size:10px;fill:#be123c;font-weight:700">AUTO STOP</text>
+      <rect x="224" y="54" width="102" height="86" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2.5"/>
+      <text x="275" y="90" text-anchor="middle" style="font-size:12px;fill:#881337;font-weight:700">PUMP OFF</text>
+      <text x="275" y="112" text-anchor="middle" style="font-size:10px;fill:#be123c">Safe shutdown</text>
+      <text x="180" y="182" text-anchor="middle" style="font-size:11px;fill:#1e293b">Shows alert in Web App · wipe sensor face or check cable</text>
     </svg>`
   },
   {
@@ -1812,18 +1830,18 @@ const FEATS = [
     scene3d: 'hybrid',
     shot: null,
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Home split diagram showing safe low-voltage electronics on the rooftop and heavier pump power safely isolated indoors">
-      <rect x="24" y="34" width="142" height="148" rx="12" fill="#0f293a" stroke="#38bdf8" stroke-width="2"/>
-      <text x="95" y="64" text-anchor="middle" style="font-size:11px;fill:#38bdf8;font-weight:700">ROOFTOP (WET ZONE)</text>
-      <text x="95" y="102" text-anchor="middle" style="font-size:20px;fill:#e2e8f0;font-weight:700">Low Voltage</text>
-      <text x="95" y="124" text-anchor="middle" style="font-size:11px;fill:#94a3b8">Gentle &amp; safe power</text>
-      <text x="95" y="148" text-anchor="middle" style="font-size:10px;fill:#44ddc1">No AC wires on roof</text>
-      <line x1="180" y1="24" x2="180" y2="196" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5"/>
-      <text x="180" y="212" text-anchor="middle" style="font-size:10px;fill:#f59e0b;font-weight:700">Wireless across house wall</text>
-      <rect x="194" y="34" width="142" height="148" rx="12" fill="#311717" stroke="#ef4444" stroke-width="2"/>
-      <text x="265" y="64" text-anchor="middle" style="font-size:11px;fill:#fca5a5;font-weight:700">INDOOR (DRY ZONE)</text>
-      <text x="265" y="102" text-anchor="middle" style="font-size:20px;fill:#ffffff;font-weight:700">Pump Power</text>
-      <text x="265" y="124" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">Isolated inside box</text>
-      <text x="265" y="148" text-anchor="middle" style="font-size:10px;fill:#fca5a5">Protected by divider</text>
+      <rect x="24" y="34" width="142" height="148" rx="12" fill="#e6f4f1" stroke="#0284c7" stroke-width="2"/>
+      <text x="95" y="64" text-anchor="middle" style="font-size:11px;fill:#0284c7;font-weight:700">ROOFTOP (WET ZONE)</text>
+      <text x="95" y="102" text-anchor="middle" style="font-size:20px;fill:#1e293b;font-weight:700">Low Voltage</text>
+      <text x="95" y="124" text-anchor="middle" style="font-size:11px;fill:#64748b">Gentle &amp; safe power</text>
+      <text x="95" y="148" text-anchor="middle" style="font-size:10px;fill:#0f766e">No AC wires on roof</text>
+      <line x1="180" y1="24" x2="180" y2="196" stroke="#d97706" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="180" y="212" text-anchor="middle" style="font-size:10px;fill:#d97706;font-weight:700">Wireless across house wall</text>
+      <rect x="194" y="34" width="142" height="148" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+      <text x="265" y="64" text-anchor="middle" style="font-size:11px;fill:#be123c;font-weight:700">INDOOR (DRY ZONE)</text>
+      <text x="265" y="102" text-anchor="middle" style="font-size:20px;fill:#881337;font-weight:700">Pump Power</text>
+      <text x="265" y="124" text-anchor="middle" style="font-size:11px;fill:#475569">Isolated inside box</text>
+      <text x="265" y="148" text-anchor="middle" style="font-size:10px;fill:#be123c">Protected by divider</text>
     </svg>`
   },
   {
@@ -1836,17 +1854,17 @@ const FEATS = [
     scene3d: 'dry',
     shot: 'alerts',
     svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Tank stuck at 14 percent while pump runs and dry-run warning flashes">
-      <rect x="40" y="38" width="118" height="150" rx="12" fill="#111827" stroke="#64748b" stroke-width="2.5"/>
-      <rect x="46" y="160" width="106" height="22" rx="4" fill="#ef4444" opacity=".8" class="a-blink"/>
-      <text x="99" y="148" text-anchor="middle" style="font-size:14px;fill:#fca5a5;font-weight:700">Stuck 14%</text>
-      <text x="99" y="106" text-anchor="middle" style="font-size:10px;fill:#94a3b8">Water not rising</text>
-      <rect x="184" y="42" width="150" height="72" rx="12" fill="#3f1515" stroke="#ef4444" stroke-width="2.5" class="a-pulse"/>
-      <text x="259" y="70" text-anchor="middle" style="font-size:12px;fill:#fca5a5;font-weight:700">COMMISSIONING</text>
-      <text x="259" y="92" text-anchor="middle" style="font-size:11px;fill:#e2e8f0">5-min dry-run stop</text>
-      <text x="259" y="106" text-anchor="middle" style="font-size:10px;fill:#fbbf24">enabled at handover</text>
-      <rect x="184" y="128" width="150" height="58" rx="12" fill="#1e2023" stroke="#f59e0b" stroke-width="2"/>
-      <text x="259" y="153" text-anchor="middle" style="font-size:11px;fill:#fbbf24;font-weight:700">Pump keeps spinning</text>
-      <text x="259" y="172" text-anchor="middle" style="font-size:10px;fill:#cbd5e1">Protects empty sump</text>
+      <rect x="40" y="38" width="118" height="150" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="46" y="160" width="106" height="22" rx="4" fill="#be123c" opacity=".8" class="a-blink"/>
+      <text x="99" y="148" text-anchor="middle" style="font-size:14px;fill:#be123c;font-weight:700">Stuck 14%</text>
+      <text x="99" y="106" text-anchor="middle" style="font-size:10px;fill:#64748b">Water not rising</text>
+      <rect x="184" y="42" width="150" height="72" rx="12" fill="#ffe4e6" stroke="#be123c" stroke-width="2.5" class="a-pulse"/>
+      <text x="259" y="70" text-anchor="middle" style="font-size:12px;fill:#be123c;font-weight:700">COMMISSIONING</text>
+      <text x="259" y="92" text-anchor="middle" style="font-size:11px;fill:#1e293b">5-min dry-run stop</text>
+      <text x="259" y="106" text-anchor="middle" style="font-size:10px;fill:#b45309">enabled at handover</text>
+      <rect x="184" y="128" width="150" height="58" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+      <text x="259" y="153" text-anchor="middle" style="font-size:11px;fill:#b45309;font-weight:700">Pump keeps spinning</text>
+      <text x="259" y="172" text-anchor="middle" style="font-size:10px;fill:#475569">Protects empty sump</text>
     </svg>`
   }
 ];
