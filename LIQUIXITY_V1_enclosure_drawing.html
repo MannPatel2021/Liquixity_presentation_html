@@ -554,7 +554,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <ul class="pts">
         <li><strong>Wireless brain:</strong> Wi-Fi, Bluetooth setup &amp; backup link</li>
         <li><strong>Backup clock + memory:</strong> 3V coin cell keeps timers &amp; settings</li>
-        <li><strong>Live check-in:</strong> Checks Motor Controller every 3 s; won&apos;t start if offline</li>
+        <li><strong>Live check-in:</strong> Checks Motor Controller every 8 s with signal health</li>
         <li><strong>Sensor plug &amp; USB-C:</strong> Direct probe hookup &amp; service port</li>
         <li><strong>Offline buffer:</strong> Saves 30 readings when Wi-Fi is off</li>
       </ul>
@@ -566,7 +566,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
         <li><strong>Finder 36.11 relay:</strong> Reliable switching for pump starters</li>
         <li><strong>Front manual button:</strong> Instant ON/OFF, live app sync &amp; 5-s setup</li>
         <li><strong>Safety watch:</strong> 95% auto-shutoff &amp; link-loss stop (even Manual)</li>
-        <li><strong>Auto-recovery:</strong> Restarts cleanly if connection freezes (20 s)</li>
+        <li><strong>Auto-recovery:</strong> Runs cool &amp; low-power · auto-restarts if frozen (20 s)</li>
       </ul>
     </figure>
     <figure class="card">
@@ -619,7 +619,7 @@ footer a{color:var(--blue);text-decoration:none;font-weight:600}
       <h3>Safety &amp; Reliability</h3>
       <ul>
         <li>Double <strong>95% overflow cutoff</strong> (Tank + Motor Controllers)</li>
-        <li><strong>3-s dual check-in:</strong> Auto-stops pump if partner drops (12 s)</li>
+        <li><strong>8-s smart check-in:</strong> Auto-stops pump if partner drops (25 s)</li>
         <li><strong>10-miss sensor fault</strong> stops the pump safely</li>
         <li><strong>Wi-Fi + direct backup</strong> keeps filling offline</li>
         <li>Double-saved settings survive power cuts</li>
@@ -1199,8 +1199,8 @@ const SC=[
    f:'No internet is required to keep your home water tank full.',
    u(t,s){const p=t<1?24-t*6:t<4.8?18+(t-1)*16.5:82;s.pct=p;s.motA=t>0.5&&t<4.7?1:0;s.motB=s.motA;s.rtOff=1;s.link='Direct backup';s.modeA='dbl';s.modeB='dbl';s.mqttOp=0.1;s.nowOp=0.95;s.pkt='now';s.echo=Math.round((100-p)*1.16);s.f='Working offline';}},
   {id:'timeout',n:'Slow internet backup',kind:'warn',dur:5.5,
-   d:'Your Wi-Fi is still on, but the internet reply is slow. After half a second of waiting, the Rooftop Box automatically sends the command over the direct backup signal instead.',
-   f:'Tip: improving the confirmation match in software makes this handoff even cleaner.',
+   d:'Your Wi-Fi is still on, but the internet reply is slow. After 0.8 seconds of waiting, the Rooftop Box automatically sends the command over the direct backup signal instead.',
+   f:'Synced confirmation checks keep this handoff smooth and reliable without false stops.',
    u(t,s){s.pct=34+t*4;s.motA=1;s.motB=t>1.4?1:0;s.link=t<1.4?'Waiting on Wi-Fi':'Backup signal sent';s.modeA='slow';s.modeB='solid';s.mqttOp=t<1.4?0.9:0.25;s.nowOp=t<1.4?0.15:0.95;s.pkt=t<1.4?'mqtt':'now';s.echo=Math.round((100-s.pct)*1.16);s.f='Backup active';}},
   {id:'safety95',n:'Manual fill stops at 95%',kind:'ok',dur:5.5,
    d:'Someone turns the pump ON manually and forgets. Once water hits 95%, the system stops it automatically — and the Motor Controller also watches live updates as a second safety net.',
@@ -1231,9 +1231,9 @@ const SC=[
    f:'Control and monitor your tank from anywhere in the world.',
    u(t,s){const on=t>0.7;s.pct=42+t*5;s.motB=t>1.1?1:0;s.motA=t>1.3?1:0;s.appTap=t<1.4;s.link='Web App → Pump';s.modeA='solid';s.modeB='solid';s.mqttOp=0.95;s.nowOp=0.15;s.pkt='mqtt';s.echo=Math.round((100-s.pct)*1.16);s.f=on?'Remote filling':'Sending tap…';}},
   {id:'peeroff',n:'Board offline safety stop',kind:'bad',dur:6,
-   d:'Both boards check in every 3 seconds over Wi-Fi and direct backup. If the Tank Controller loses power or enters setup and both paths go silent, Motor Controller double-checks for 2 seconds and stops the pump safely — even in Manual Mode.',
+   d:'Both boards check in every 8 seconds over Wi-Fi (and direct backup when needed). If the Tank Controller loses power or enters setup and both paths go silent for 25 s, Motor Controller double-checks and stops the pump safely — even in Manual Mode.',
    f:'When the partner reconnects, both sync cleanly without blindly restarting an old ON run.',
-   u(t,s){const off=t>1.6,stop=t>2.6;s.pct=62;s.motA=off?0:1;s.motB=stop?0:1;s.link=stop?'Both silent → OFF':off?'Double-checking…':'3-s check-in OK';s.modeA=off?'off':'solid';s.modeB=stop?'slow':'solid';s.mqttOp=off?0.05:0.85;s.nowOp=off?(stop?0.05:0.85):0.45;s.pkt=stop?'none':off?'now':'both';s.echo=44;s.f=stop?'Link lost (Pump OFF)':off?'Checking backup…':'Both boards live';}}
+   u(t,s){const off=t>1.6,stop=t>2.6;s.pct=62;s.motA=off?0:1;s.motB=stop?0:1;s.link=stop?'Both silent → OFF':off?'Double-checking…':'8-s check-in OK';s.modeA=off?'off':'solid';s.modeB=stop?'slow':'solid';s.mqttOp=off?0.05:0.85;s.nowOp=off?(stop?0.05:0.85):0.45;s.pkt=stop?'none':off?'now':'both';s.echo=44;s.f=stop?'Link lost (Pump OFF)':off?'Checking backup…':'Both boards live';}}
 ];
 
 const box=el('scn'),so=el('sout');
@@ -1662,7 +1662,7 @@ const FEATS = [
     id: 'offline',
     title: 'Built-in backup wireless link',
     badge: 'Working now', bClass: 'ok',
-    desc: 'Runs over home Wi-Fi normally. If Wi-Fi drops or stalls past 0.5 s, Tank Controller and Motor Controller talk directly through air.',
+    desc: 'Runs over home Wi-Fi normally. If Wi-Fi drops or stalls past 0.8 s, Tank Controller and Motor Controller talk directly through air.',
     why: 'Automatic filling keeps working even with the router OFF.',
     tip: 'Once your Wi-Fi router comes back on, the boxes automatically reconnect without needing any reset.',
     scene3d: 'router',
@@ -1689,27 +1689,27 @@ const FEATS = [
     id: 'linkguard',
     title: 'Auto-stops if either board drops offline',
     badge: 'New safety update', bClass: 'ok',
-    desc: 'Tank Controller and Motor Controller check in with each other every 3 seconds over both Wi-Fi and direct backup. If both paths go silent for 12 s — or before sleep/setup — the pump stops safely, even in Manual Mode.',
-    why: 'Prevents a runaway pump if the rooftop board loses power or signal.',
+    desc: 'Tank Controller and Motor Controller check in every 8 seconds with live signal health (switching to direct backup only when Wi-Fi slows). If both paths go silent for 25 s — or before sleep/setup — the pump stops safely, even in Manual Mode.',
+    why: 'Prevents a runaway pump while running cooler with less wireless traffic.',
     tip: 'A 2-second direct-link double-check avoids false stops during quick Wi-Fi blips. When back online, boards sync cleanly without restarting an old ON run.',
     scene3d: 'peeroff',
     shot: 'overview',
-    svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Tank Controller and Motor Controller checking in every 3 seconds over Wi-Fi and direct backup, then stopping the pump automatically if both paths drop">
+    svg: `<svg viewBox="0 0 360 225" role="img" aria-label="Tank Controller and Motor Controller checking in every 8 seconds over Wi-Fi and direct backup, then stopping the pump automatically if both paths drop">
       <rect x="20" y="54" width="96" height="82" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
       <text x="68" y="88" text-anchor="middle" style="font-size:10px;fill:#1e293b;font-weight:700">Tank Controller</text>
-      <text x="68" y="106" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Checks every 3 s</text>
+      <text x="68" y="106" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Checks every 8 s</text>
       <circle cx="42" cy="121" r="4.5" fill="#0284c7" class="a-pulse"/>
       <text x="53" y="124" style="font-size:8.5px;fill:#475569">Won&apos;t start offline</text>
       <line x1="122" y1="80" x2="238" y2="80" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
-      <text x="180" y="72" text-anchor="middle" style="font-size:9.5px;fill:#0284c7;font-weight:700">Wi-Fi check-in (3 s)</text>
+      <text x="180" y="72" text-anchor="middle" style="font-size:9.5px;fill:#0284c7;font-weight:700">Wi-Fi check-in (8 s)</text>
       <line x1="122" y1="112" x2="238" y2="112" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" class="a-dash"/>
-      <text x="180" y="128" text-anchor="middle" style="font-size:9.5px;fill:#d97706;font-weight:700">Backup check-in (3 s)</text>
+      <text x="180" y="128" text-anchor="middle" style="font-size:9.5px;fill:#d97706;font-weight:700">Backup (if Wi-Fi slows)</text>
       <rect x="244" y="54" width="96" height="82" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="2.5"/>
       <text x="292" y="88" text-anchor="middle" style="font-size:10px;fill:#881337;font-weight:700">Motor Controller</text>
       <text x="292" y="108" text-anchor="middle" style="font-size:10px;fill:#be123c" class="a-blink">PUMP OFF</text>
       <text x="292" y="124" text-anchor="middle" style="font-size:8.5px;fill:#be123c">Even Manual Mode</text>
       <rect x="34" y="156" width="292" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
-      <text x="180" y="175" text-anchor="middle" style="font-size:10.5px;fill:#0f766e;font-weight:700">Both silent 12 s (or 2 s double-check) → Safe shutdown</text>
+      <text x="180" y="175" text-anchor="middle" style="font-size:10.5px;fill:#0f766e;font-weight:700">Both silent 25 s (or 2 s double-check) → Safe shutdown</text>
       <text x="180" y="191" text-anchor="middle" style="font-size:9.5px;fill:#64748b">Clean re-sync on return · No surprise auto-restart</text>
     </svg>`
   },
